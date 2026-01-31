@@ -18,6 +18,8 @@ Features:
     - Local Files
     - GitHub Repos
     - Websites
+- Support for Office files, source code, and config files
+- Index full folders like Downloads, Documents, and Desktop
 - Streaming Responses
 - Conversational Memory
 - Chat Export

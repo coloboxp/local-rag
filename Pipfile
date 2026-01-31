@@ -13,14 +13,25 @@ pycryptodome = "*"
 nbconvert = "*"
 pyexiftool = "*"
 llama-index-readers-web = "*"
+llama-index-readers-file = "*"
+llama-index-readers-structured-data = "*"
 html2text = "*"
 streamlit-tags = "*"
 streamlit-extras = "*"
 black = "*"
 torch = { version = "*", sys_platform = "!= 'darwin'" }
-colorama = { version = "*", sys_platform = "== 'win32'" }
+colorama = "*"
 ebooklib = "*"
 llama-index-core = "*"
+typing_extensions = "*"
+fsspec = "*"
+pandas = "*"
+openpyxl = "*"
+xlrd = "*"
+python-docx = "*"
+docx2txt = "*"
+python-pptx = "*"
+filelock = "*"
 
 [dev-packages]
 

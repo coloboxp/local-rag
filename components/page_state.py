@@ -61,6 +61,24 @@ def set_initial_state():
     if "file_list" not in st.session_state:
         st.session_state["file_list"] = []
 
+    if "local_directories" not in st.session_state:
+        st.session_state["local_directories"] = []
+
+    if "custom_local_directories" not in st.session_state:
+        st.session_state["custom_local_directories"] = []
+
+    if "include_hidden_files" not in st.session_state:
+        st.session_state["include_hidden_files"] = False
+
+    if "include_downloads" not in st.session_state:
+        st.session_state["include_downloads"] = False
+
+    if "include_documents" not in st.session_state:
+        st.session_state["include_documents"] = False
+
+    if "include_desktop" not in st.session_state:
+        st.session_state["include_desktop"] = False
+
     if "github_repo" not in st.session_state:
         st.session_state["github_repo"] = None
 
@@ -82,6 +100,9 @@ def set_initial_state():
 
     if "chat_mode" not in st.session_state:
         st.session_state["chat_mode"] = "compact"
+
+    if "persisted_index_id" not in st.session_state:
+        st.session_state["persisted_index_id"] = None
 
     #####################
     # Advanced Settings #
