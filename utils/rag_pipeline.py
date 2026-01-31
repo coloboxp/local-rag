@@ -106,17 +106,38 @@ def rag_pipeline(uploaded_files: list = None):
     # Load files from the data/ directory #
     #######################################
 
+    def _dir_has_entries(path: str) -> bool:
+        if not os.path.isdir(path):
+            return False
+        for entry in os.scandir(path):
+            if entry.name.startswith(".gitkeep"):
+                continue
+            return True
+        return False
+
     # if documents already exists in state
     if (
         st.session_state["documents"] is not None
         and len(st.session_state["documents"]) > 0
+        and not st.session_state["persisted_index_id"]
     ):
         logs.log.info("Documents are already available; skipping document loading")
         st.caption("✔️ Processed File Data")
+    elif st.session_state["persisted_index_id"] and uploaded_files is None:
+        if not st.session_state["local_directories"] and not _dir_has_entries(
+            os.getcwd() + "/data"
+        ):
+            logs.log.info("No new documents to load; using persisted index")
     else:
         try:
             save_dir = os.getcwd() + "/data"
-            documents = llama_index.load_documents(save_dir)
+            input_dirs = list(st.session_state["local_directories"])
+            if _dir_has_entries(save_dir):
+                input_dirs.insert(0, save_dir)
+            documents = llama_index.load_documents(
+                input_dirs=input_dirs,
+                include_hidden=st.session_state["include_hidden_files"],
+            )
             st.session_state["documents"] = documents
             st.caption("✔️ Data Processed")
         except Exception as err:
@@ -133,7 +154,6 @@ def rag_pipeline(uploaded_files: list = None):
         llama_index.create_query_engine(
             st.session_state["documents"],
         )
-        st.caption("✔️ Created File Index")
     except Exception as err:
         logs.log.error(f"Index Creation Error: {str(err)}")
         error = err

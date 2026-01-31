@@ -6,6 +6,39 @@
 2. Upload your documents for processing
 3. Once complete, ask questions based on your documents!
 
+## Local Files
+
+Local RAG supports common formats including PDF, Markdown, TXT, CSV/TSV, Word
+(.docx), PowerPoint (.pptx), Excel (.xlsx/.xls), source code, and config files
+such as JSON, YAML, TOML, and INI. You can also index entire folders like
+Downloads, Documents, and Desktop from the Local Files tab.
+
+To add custom file handlers, create `config/file_readers.json` (or set
+`LOCAL_RAG_READER_CONFIG`) with a mapping of file extensions to reader classes.
+
+Example:
+
+```json
+{
+  ".myext": {
+    "class": "my_package.readers.MyReader",
+    "kwargs": {
+      "option": "value"
+    }
+  }
+}
+```
+
+Sample reader (included in the repo):
+
+```json
+{
+  ".note": {
+    "class": "utils.readers.sample_reader.SampleNoteReader"
+  }
+}
+```
+
 ## Settings
 
 All options within the RAG pipeline are exposed to users after toggling `Settings > Show Advanced Options`.
